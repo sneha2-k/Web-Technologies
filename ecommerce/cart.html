@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopZone</title>
+</head>
+<body>
+
+    <header>
+        <h1>&#128722; ShopZone &mdash; My Cart</h1>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="products.html">Products</a> |
+            <a href="register.html">Register</a> |
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Your Shopping Cart</h2>
+        <p><a href="products.html">&larr; Continue Shopping</a></p>
+
+        <!-- Cart Items Table -->
+        <table border="1" cellpadding="12" cellspacing="0" width="100%">
+            <thead>
+                <tr bgcolor="#eeeeee">
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="https://via.placeholder.com/60?text=Phone" width="60"></td>
+                    <td>
+                        <strong>Galaxy Pro 5G Smartphone</strong><br>
+                        <small>Color: Black | Storage: 128GB</small>
+                    </td>
+                    <td>₹34,999</td>
+                    <td><input type="number" value="1" min="1" max="10"></td>
+                    <td>₹34,999</td>
+                    <td align="center"><a href="#">&#10006; Remove</a></td>
+                </tr>
+                <tr>
+                    <td><img src="https://via.placeholder.com/60?text=Earbuds" width="60"></td>
+                    <td>
+                        <strong>True Wireless Earbuds</strong><br>
+                        <small>Color: White</small>
+                    </td>
+                    <td>₹3,999</td>
+                    <td><input type="number" value="1" min="1" max="10"></td>
+                    <td>₹3,999</td>
+                    <td align="center"><a href="#">&#10006; Remove</a></td>
+                </tr>
+                <tr>
+                    <td><img src="https://via.placeholder.com/60?text=Bottle" width="60"></td>
+                    <td>
+                        <strong>Stainless Steel Water Bottle</strong><br>
+                        <small>Color: Blue | Size: 1L</small>
+                    </td>
+                    <td>₹499</td>
+                    <td><input type="number" value="2" min="1" max="10"></td>
+                    <td>₹998</td>
+                    <td align="center"><a href="#">&#10006; Remove</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Coupon + Summary -->
+        <table width="100%" cellpadding="10">
+            <tr valign="top">
+                <td width="50%">
+                    <h3>Apply Coupon</h3>
+                    <form>
+                        <input type="text" name="coupon" placeholder="Enter coupon code">
+                        <input type="submit" value="Apply">
+                    </form>
+                </td>
+
+                <td width="50%">
+                    <h3>Order Summary</h3>
+                    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+                        <tr>
+                            <td>Subtotal</td>
+                            <td align="right">₹39,996</td>
+                        </tr>
+                        <tr>
+                            <td>Shipping</td>
+                            <td align="right"><strong>FREE</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Discount</td>
+                            <td align="right">- ₹3,999</td>
+                        </tr>
+                        <tr>
+                            <td>Tax (GST 18%)</td>
+                            <td align="right">₹6,479</td>
+                        </tr>
+                        <tr bgcolor="#f5f5f5">
+                            <td><strong>Total</strong></td>
+                            <td align="right"><strong>₹42,476</strong></td>
+                        </tr>
+                    </table>
+                    <br>
+                    <a href="checkout.html"><strong>Proceed to Checkout →</strong></a>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Checkout Form -->
+        <section>
+            <h2>Checkout / Shipping Details</h2>
+            <form>
+
+                <fieldset>
+                    <legend><strong>Personal Information</strong></legend>
+                    <p>
+                        <label>First Name: <input type="text" name="fname" value="Sneha" required></label>
+                        &nbsp;
+                        <label>Last Name: <input type="text" name="lname" value="Kannanugo" required></label>
+                    </p>
+                    <p>
+                        <label>Email: <input type="email" name="email" placeholder="sneha@example.com" required></label>
+                    </p>
+                    <p>
+                        <label>Phone: <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required></label>
+                    </p>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend><strong>Shipping Address</strong></legend>
+                    <p>
+                        <label>Address Line 1: <input type="text" name="addr1" required size="50"></label>
+                    </p>
+                    <p>
+                        <label>City: <input type="text" name="city" value="Bangalore" required></label>
+                        &nbsp;
+                        <label>PIN Code: <input type="text" name="pin" required maxlength="6"></label>
+                    </p>
+                    <p>
+                        <label>State:
+                            <select name="state" required>
+                                <option value="KA" selected>Karnataka</option>
+                                <option value="MH">Maharashtra</option>
+                                <option value="TN">Tamil Nadu</option>
+                            </select>
+                        </label>
+                    </p>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend><strong>Payment Method</strong></legend>
+                    <label><input type="radio" name="payment" checked> UPI</label>
+                    <label><input type="radio" name="payment"> Card</label>
+                    <label><input type="radio" name="payment"> COD</label>
+                </fieldset>
+
+                <br>
+                <p>
+                    <label><input type="checkbox" required> I agree to Terms & Conditions</label>
+                </p>
+                <p>
+                    <input type="submit" value="Place Order →">
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p align="center">&copy; 2026 ShopZone | Demo by Sneha Kannanugo</p>
+    </footer>
+
+</body>
+</html>

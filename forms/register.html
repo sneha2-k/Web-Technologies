@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Sneha's ShopZone</title>
+    <link rel="stylesheet" href="../ex4_ecommerce_css/style.css">
+</head>
+<body>
+
+    <header style="padding:15px 30px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1 style="color:#ff9900;">🛒 Sneha's ShopZone</h1>
+            <span>
+                Already a member? <a href="login.html" style="color:#ff9900; font-weight:bold;">Login →</a>
+            </span>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div class="success-box" id="success-box">
+            ✅ <strong>Registration Successful!</strong><br>
+            Welcome Sneha! Redirecting to login...
+        </div>
+
+        <h2>Create Your Account</h2>
+        <p style="color:#666; margin-bottom:25px; font-size:14px;">
+            Created by Sneha Kannanugo | Jain University
+        </p>
+
+        <form id="register-form" novalidate>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="reg-name" placeholder="Enter your full name">
+                <span class="error-msg" id="err-name">Minimum 3 characters required.</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="reg-email" placeholder="Enter your email">
+                <span class="error-msg" id="err-email">Invalid email.</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label>Mobile *</label>
+                <input type="tel" id="reg-phone" placeholder="10-digit number">
+                <span class="error-msg" id="err-phone">Invalid mobile number.</span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label>Password *</label>
+                <div class="password-toggle">
+                    <input type="password" id="reg-password">
+                    <span class="toggle-eye" onclick="togglePassword('reg-password', this)">👁️</span>
+                </div>
+                <span class="error-msg" id="err-password">Weak password.</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label>Confirm Password *</label>
+                <div class="password-toggle">
+                    <input type="password" id="reg-confirm">
+                    <span class="toggle-eye" onclick="togglePassword('reg-confirm', this)">👁️</span>
+                </div>
+                <span class="error-msg" id="err-confirm">Passwords do not match.</span>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="reg-terms">
+                    I agree to Terms & Conditions *
+                </label>
+                <span class="error-msg" id="err-terms">Required</span>
+            </div>
+
+            <button type="submit" class="btn-register">Create Account</button>
+        </form>
+
+        <div class="form-footer">
+            Already have an account? <a href="login.html">Sign In</a>
+        </div>
+    </div>
+
+    <footer style="background:#131921; color:#aaa; text-align:center; padding:20px;">
+        <p>&copy; 2026 Sneha Kannanugo | Jain University</p>
+    </footer>
+
+    <script>
+    /**
+     * EXERCISE 6 - Registration Validation
+     * Name: Sneha Kannanugo
+     * University: Jain University
+     */
+
+    function togglePassword(id, eye) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        eye.textContent = inp.type === 'password' ? '👁️' : '🙈';
+    }
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let valid = true;
+
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pwd = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+        const terms = document.getElementById('reg-terms').checked;
+
+        if (name.length < 3) { document.getElementById('err-name').style.display='block'; valid=false; }
+        else document.getElementById('err-name').style.display='none';
+
+        if (!email.includes('@')) { document.getElementById('err-email').style.display='block'; valid=false; }
+        else document.getElementById('err-email').style.display='none';
+
+        if (!/^[0-9]{10}$/.test(phone)) { document.getElementById('err-phone').style.display='block'; valid=false; }
+        else document.getElementById('err-phone').style.display='none';
+
+        if (pwd.length < 6) { document.getElementById('err-password').style.display='block'; valid=false; }
+        else document.getElementById('err-password').style.display='none';
+
+        if (pwd !== confirm) { document.getElementById('err-confirm').style.display='block'; valid=false; }
+        else document.getElementById('err-confirm').style.display='none';
+
+        if (!terms) { document.getElementById('err-terms').style.display='block'; valid=false; }
+        else document.getElementById('err-terms').style.display='none';
+
+        if (valid) {
+            document.getElementById('success-box').style.display = 'block';
+            this.style.display = 'none';
+            setTimeout(() => window.location.href = 'login.html', 2000);
+        }
+    });
+    </script>
+
+</body>
+</html>

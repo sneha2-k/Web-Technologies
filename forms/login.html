@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sneha's ShopZone</title>
+    <link rel="stylesheet" href="../ex4_ecommerce_css/style.css">
+</head>
+<body>
+
+    <header style="padding:15px 30px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1 style="color:#ff9900;">🛒 Sneha's ShopZone</h1>
+            <a href="../ex4_ecommerce_css/index.html" style="color:#ff9900; font-weight:bold;">← Back to Shopping</a>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-logo">🛒</div>
+        <h2>Sign In</h2>
+        <p class="login-subtitle">
+            Welcome! Login to continue — Sneha Kannanugo (Jain University)
+        </p>
+
+        <div class="success-box" id="success-box">
+            ✅ Login successful! Redirecting...
+        </div>
+
+        <div class="attempt-warning" id="attempt-warning">
+            ⚠️ Invalid credentials. <span id="attempts-left">2</span> attempts remaining.
+        </div>
+
+        <div class="lock-warning" id="lock-warning">
+            🔒 Account temporarily locked. Try again later.
+        </div>
+
+        <form id="login-form" novalidate>
+
+            <div class="form-group">
+                <label>Email / Mobile *</label>
+                <input type="text" id="login-email" placeholder="Enter email or mobile">
+                <span class="error-msg" id="err-login-email">
+                    Invalid email or mobile.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Password *</label>
+                <div class="password-wrap">
+                    <input type="password" id="login-password" placeholder="Enter password">
+                    <span class="toggle-eye" onclick="togglePwd('login-password', this)">👁️</span>
+                </div>
+                <span class="error-msg" id="err-login-password">
+                    Minimum 6 characters required.
+                </span>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#" onclick="forgotPassword()">Forgot?</a>
+            </div>
+
+            <div class="captcha-box">
+                <input type="checkbox" id="captcha">
+                <span>I'm not a robot 🤖</span>
+            </div>
+
+            <span class="error-msg" id="err-captcha">Please verify captcha</span>
+
+            <button type="submit" class="btn-login" id="login-btn">Sign In</button>
+        </form>
+
+        <div class="divider"><span>New User?</span></div>
+
+        <div style="text-align:center;">
+            <a href="register.html"
+               style="border:2px solid #ff9900; padding:10px 30px; border-radius:25px; text-decoration:none;">
+                Create Account
+            </a>
+        </div>
+    </div>
+
+    <footer style="background:#131921; color:#aaa; text-align:center; padding:20px;">
+        <p>&copy; 2026 Sneha Kannanugo | Jain University</p>
+    </footer>
+
+    <script>
+    /**
+     * EXERCISE 6 - Login Validation
+     * Name: Sneha Kannanugo
+     * University: Jain University
+     */
+
+    let failedAttempts = 0;
+    const MAX_ATTEMPTS = 3;
+    let isLocked = false;
+
+    const DEMO_EMAIL = 'user@shopzone.com';
+    const DEMO_PASSWORD = 'Demo@1234';
+
+    function togglePwd(id, eye) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        eye.textContent = inp.type === 'password' ? '👁️' : '🙈';
+    }
+
+    function forgotPassword() {
+        alert("Password reset link sent (demo)");
+    }
+
+    function validateIdentifier(val) {
+        return val.includes('@') || /^[0-9]{10}$/.test(val);
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (isLocked) return;
+
+        let valid = true;
+
+        const email = document.getElementById('login-email').value.trim();
+        const pass = document.getElementById('login-password').value;
+        const captcha = document.getElementById('captcha').checked;
+
+        if (!validateIdentifier(email)) {
+            document.getElementById('err-login-email').style.display = 'block';
+            valid = false;
+        } else {
+            document.getElementById('err-login-email').style.display = 'none';
+        }
+
+        if (pass.length < 6) {
+            document.getElementById('err-login-password').style.display = 'block';
+            valid = false;
+        } else {
+            document.getElementById('err-login-password').style.display = 'none';
+        }
+
+        if (!captcha) {
+            document.getElementById('err-captcha').style.display = 'block';
+            valid = false;
+        } else {
+            document.getElementById('err-captcha').style.display = 'none';
+        }
+
+        if (!valid) return;
+
+        if (email === DEMO_EMAIL && pass === DEMO_PASSWORD) {
+            document.getElementById('success-box').style.display = 'block';
+            setTimeout(() => {
+                window.location.href = '../ex4_ecommerce_css/index.html';
+            }, 1500);
+        } else {
+            failedAttempts++;
+            alert("Invalid login");
+
+            if (failedAttempts >= MAX_ATTEMPTS) {
+                isLocked = true;
+                document.getElementById('login-btn').disabled = true;
+                document.getElementById('login-btn').textContent = "Locked";
+            }
+        }
+    });
+    </script>
+
+</body>
+</html>

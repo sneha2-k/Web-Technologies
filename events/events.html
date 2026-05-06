@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Handling Demo - Exercise 7</title>
+    <link rel="stylesheet" href="../ex3_personal_css/style.css">
+    <style>
+        .demo-box {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            background: #fafafa;
+        }
+
+        .demo-box h3 {
+            color: #0f3460;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 8px;
+        }
+
+        .event-log {
+            background: #1a1a2e;
+            color: #e2b96f;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            padding: 12px;
+            border-radius: 6px;
+            min-height: 60px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .event-btn {
+            background: #0f3460;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 4px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .event-btn:hover { background: #e94560; transform: scale(1.05); }
+        .event-btn:active { transform: scale(0.97); }
+
+        /* Hover box */
+        #hover-box {
+            width: 200px;
+            height: 100px;
+            background: #0f3460;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        #hover-box:hover {
+            background: #e94560;
+            transform: rotate(3deg) scale(1.05);
+        }
+
+        /* Drag Drop */
+        .drag-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .drag-zone {
+            width: 160px;
+            min-height: 120px;
+            border: 2px dashed #aaa;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f5f5f5;
+        }
+
+        .drag-zone.drag-over {
+            border-color: #e94560;
+            background: #fff0f0;
+        }
+
+        .draggable-item {
+            background: #0f3460;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: grab;
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .draggable-item:active { cursor: grabbing; }
+
+        /* Color picker demo */
+        #color-preview {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            background: #0f3460;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Image gallery */
+        .gallery-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-thumb {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border: 3px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .gallery-thumb:hover, .gallery-thumb.active {
+            border-color: #e94560;
+            transform: scale(1.05);
+        }
+
+        #gallery-main {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Form Events */
+        .form-event input {
+            border: 2px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin: 4px;
+        }
+
+        .form-event input:focus { border-color: #0f3460; }
+
+        /* Scroll progress */
+        #scroll-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #e94560, #e2b96f);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* Tooltip */
+        .tooltip-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip-text {
+            display: none;
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a2e;
+            color: #e2b96f;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .tooltip-wrap:hover .tooltip-text { display: block; }
+
+        /* Shopping Cart Counter */
+        #cart-count {
+            background: #e94560;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            vertical-align: top;
+        }
+
+        .section-label {
+            background: #0f3460;
+            color: #e2b96f;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar (Window scroll event) -->
+    <div id="scroll-bar"></div>
+
+    <nav>
+        <ul>
+            <li><a href="../ex3_personal_css/index.html">Personal Site</a></li>
+            <li><a href="../ex4_ecommerce_css/index.html">E-Commerce</a></li>
+            <li><a href="ex1_events.html">Ex1 Events</a></li>
+            <li><a href="ex2_events.html">Ex2 Events</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Exercise 7 – Event Handling</h1>
+        <p style="color:#a8b2d8;">Comprehensive JavaScript event handling demonstrations for both exercises</p>
+    </header>
+
+    <section>
+        <h2>Part A – Personal Website Events (Exercise 1)</h2>
+
+        <!-- 1. Mouse Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">MOUSE</span> Mouse Events</h3>
+            <p>Hover, click, double-click, right-click, and mouse tracking.</p>
+
+            <div id="hover-box">Hover / Click Me!</div>
+            <br>
+            <div class="event-log" id="mouse-log">Mouse events will appear here...</div>
+        </div>
+
+        <!-- 2. Keyboard Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">KEYBOARD</span> Keyboard Events</h3>
+            <input type="text" id="key-input" placeholder="Type anything to see keyboard events..."
+                   style="width:100%; padding:10px; border:2px solid #ddd; border-radius:6px; font-size:14px; box-sizing:border-box;">
+            <p id="key-output" style="color:#0f3460; font-size:18px; margin-top:10px; min-height:25px;">
+                Your text will appear here...
+            </p>
+            <div class="event-log" id="key-log">Keyboard events will appear here...</div>
+        </div>
+
+        <!-- 3. Hover & Animation Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">HOVER</span> Hover &amp; Transition Events</h3>
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <button class="event-btn" id="hover-btn1">Hover &rarr; Scale</button>
+                <button class="event-btn" id="hover-btn2">Hover &rarr; Color</button>
+                <div class="tooltip-wrap">
+                    <button class="event-btn">Hover for Tooltip</button>
+                    <span class="tooltip-text">This is a custom tooltip! 💡</span>
+                </div>
+            </div>
+            <div class="event-log" id="hover-log">Hover events will appear here...</div>
+        </div>
+
+        <!-- 4. Click Events (counter, toggle) -->
+        <div class="demo-box">
+            <h3><span class="section-label">CLICK</span> Click Events &amp; DOM Manipulation</h3>
+
+            <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                <button class="event-btn" onclick="incrementCounter()">👍 Like</button>
+                <span id="like-count"
+                      style="font-size:24px; font-weight:bold; color:#e94560;">0</span>
+
+                <button class="event-btn" onclick="toggleDark()">🌙 Toggle Dark Mode</button>
+                <button class="event-btn" onclick="addItem()">➕ Add Item</button>
+                <button class="event-btn" onclick="removeItem()">➖ Remove Item</button>
+            </div>
+
+            <ul id="dynamic-list" style="background:#f5f5f5; padding:15px 30px; border-radius:8px; min-height:50px;">
+                <li>Initial Item 1</li>
+                <li>Initial Item 2</li>
+            </ul>
+        </div>
+
+        <!-- 5. Color Picker (change event) -->
+        <div class="demo-box">
+            <h3><span class="section-label">CHANGE</span> Change &amp; Input Events</h3>
+            <div style="display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+                <label>Pick Color:
+                    <input type="color" id="color-picker" value="#0f3460"
+                           oninput="updateColor(this.value)">
+                </label>
+                <label>Range:
+                    <input type="range" id="range-input" min="0" max="100" value="50"
+                           oninput="updateRange(this.value)">
+                    <span id="range-val">50</span>
+                </label>
+            </div>
+            <div id="color-preview">Color Preview Area</div>
+        </div>
+
+        <!-- 6. Image Gallery (click event) -->
+        <div class="demo-box">
+            <h3><span class="section-label">GALLERY</span> Image Gallery with Click Events</h3>
+            <div class="gallery-grid">
+                <img class="gallery-thumb active"
+                     src="https://via.placeholder.com/80x60/0f3460/ffffff?text=1"
+                     alt="img1"
+                     onclick="changeImage('https://via.placeholder.com/400x250/0f3460/ffffff?text=Portfolio+Image+1', this)">
+                <img class="gallery-thumb"
+                     src="https://via.placeholder.com/80x60/e94560/ffffff?text=2"
+                     alt="img2"
+                     onclick="changeImage('https://via.placeholder.com/400x250/e94560/ffffff?text=Portfolio+Image+2', this)">
+                <img class="gallery-thumb"
+                     src="https://via.placeholder.com/80x60/e2b96f/1a1a2e?text=3"
+                     alt="img3"
+                     onclick="changeImage('https://via.placeholder.com/400x250/e2b96f/1a1a2e?text=Portfolio+Image+3', this)">
+                <img class="gallery-thumb"
+                     src="https://via.placeholder.com/80x60/16213e/ffffff?text=4"
+                     alt="img4"
+                     onclick="changeImage('https://via.placeholder.com/400x250/16213e/ffffff?text=Portfolio+Image+4', this)">
+            </div>
+            <img id="gallery-main"
+                 src="https://via.placeholder.com/400x250/0f3460/ffffff?text=Portfolio+Image+1"
+                 alt="Main Gallery Image">
+        </div>
+    </section>
+
+    <section>
+        <h2>Part B – E-Commerce Events (Exercise 2)</h2>
+
+        <!-- 7. Shopping Cart Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">CART</span> Add to Cart Events</h3>
+
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background:#f5f5f5;">
+                    <th style="padding:10px; text-align:left;">Product</th>
+                    <th style="padding:10px;">Price</th>
+                    <th style="padding:10px;">Qty</th>
+                    <th style="padding:10px;">Action</th>
+                </tr>
+                <tr id="prod-row-1">
+                    <td style="padding:10px;">🎧 Wireless Headphones</td>
+                    <td style="padding:10px; text-align:center;">₹2,499</td>
+                    <td style="padding:10px; text-align:center;">
+                        <input type="number" value="1" min="1" max="10" id="qty-1"
+                               style="width:55px; text-align:center; padding:5px; border:1px solid #ddd; border-radius:4px;"
+                               onchange="updateCart()">
+                    </td>
+                    <td style="padding:10px; text-align:center;">
+                        <button class="event-btn" onclick="addToCart(1, 'Wireless Headphones', 2499)">Add to Cart</button>
+                    </td>
+                </tr>
+                <tr id="prod-row-2">
+                    <td style="padding:10px;">👟 Running Shoes</td>
+                    <td style="padding:10px; text-align:center;">₹1,799</td>
+                    <td style="padding:10px; text-align:center;">
+                        <input type="number" value="1" min="1" max="10" id="qty-2"
+                               style="width:55px; text-align:center; padding:5px; border:1px solid #ddd; border-radius:4px;"
+                               onchange="updateCart()">
+                    </td>
+                    <td style="padding:10px; text-align:center;">
+                        <button class="event-btn" onclick="addToCart(2, 'Running Shoes', 1799)">Add to Cart</button>
+                    </td>
+                </tr>
+            </table>
+
+            <p style="margin-top:15px;">
+                🛒 Cart Items: <span id="cart-count">0</span> &nbsp;&nbsp;
+                💰 Total: <strong id="cart-total">₹0</strong>
+            </p>
+            <div class="event-log" id="cart-log">Cart events will appear here...</div>
+        </div>
+
+        <!-- 8. Form Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">FORM</span> Form Events (focus, blur, input, submit)</h3>
+            <form id="event-form" class="form-event" onsubmit="formSubmitDemo(event)">
+                <p>
+                    <label>Name:
+                        <input type="text" id="ev-name" placeholder="Type your name"
+                               onfocus="logFormEvent('Name field focused')"
+                               onblur="logFormEvent('Name field blurred')"
+                               oninput="logFormEvent('Name input: ' + this.value)">
+                    </label>
+                </p>
+                <p>
+                    <label>Email:
+                        <input type="email" id="ev-email" placeholder="Type your email"
+                               onfocus="logFormEvent('Email field focused')"
+                               onblur="validateEmailDemo(this.value)"
+                               oninput="logFormEvent('Email input: ' + this.value)">
+                    </label>
+                </p>
+                <p>
+                    <label>Country:
+                        <select onchange="logFormEvent('Country selected: ' + this.value)"
+                                style="padding:8px; border:2px solid #ddd; border-radius:6px;">
+                            <option value="">-- Select --</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                            <option value="UK">UK</option>
+                        </select>
+                    </label>
+                </p>
+                <button type="submit" class="event-btn" style="width:100%;">Submit Form</button>
+            </form>
+            <div class="event-log" id="form-log">Form events will appear here...</div>
+        </div>
+
+        <!-- 9. Drag and Drop -->
+        <div class="demo-box">
+            <h3><span class="section-label">DRAG</span> Drag &amp; Drop – Category Sorter</h3>
+            <p style="color:#666; font-size:13px; margin-bottom:10px;">
+                Drag items from the left box to the right "Cart" box.
+            </p>
+            <div class="drag-container">
+                <div>
+                    <p><strong>Products:</strong></p>
+                    <div class="drag-zone" id="source-zone">
+                        <div class="draggable-item" draggable="true" id="drag-1">📱 Smartphone</div>
+                        <div class="draggable-item" draggable="true" id="drag-2">💻 Laptop</div>
+                        <div class="draggable-item" draggable="true" id="drag-3">🎧 Headphones</div>
+                    </div>
+                </div>
+                <div>
+                    <p><strong>🛒 My Cart (drop here):</strong></p>
+                    <div class="drag-zone" id="cart-zone" style="background:#e8f5e9;">
+                        <p style="color:#aaa; font-size:13px; text-align:center; margin-top:30px;">
+                            Drop items here
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="event-log" id="drag-log">Drag events will appear here...</div>
+        </div>
+
+        <!-- 10. Window / Document Events -->
+        <div class="demo-box">
+            <h3><span class="section-label">WINDOW</span> Window Events</h3>
+            <p>Scroll this page to see the progress bar at the top!</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="event-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    ⬆ Scroll to Top
+                </button>
+                <button class="event-btn" onclick="window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'})">
+                    ⬇ Scroll to Bottom
+                </button>
+                <button class="event-btn" onclick="showWindowInfo()">
+                    📐 Window Info
+                </button>
+                <button class="event-btn" onclick="window.print()">
+                    🖨️ Print Page
+                </button>
+            </div>
+            <div class="event-log" id="window-log">Window events will appear here...</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 John Doe | Exercise 7 – Event Handling</p>
+    </footer>
+
+    <script>
+    /* ============================================================
+       EXERCISE 7 – JavaScript Event Handling
+       ============================================================ */
+
+    // ─── Utility ──────────────────────────────────────────────────
+    function log(logId, msg) {
+        const box = document.getElementById(logId);
+        const ts  = new Date().toLocaleTimeString();
+        box.innerHTML = `[${ts}] ${msg}<br>` + box.innerHTML;
+    }
+
+    // ─── 1. Mouse Events ──────────────────────────────────────────
+    const hoverBox = document.getElementById('hover-box');
+
+    hoverBox.addEventListener('mouseover',  () => log('mouse-log', 'mouseover fired'));
+    hoverBox.addEventListener('mouseout',   () => log('mouse-log', 'mouseout fired'));
+    hoverBox.addEventListener('click',      () => {
+        hoverBox.style.background = '#e2b96f';
+        hoverBox.style.color = '#1a1a2e';
+        log('mouse-log', 'click fired → color changed');
+        setTimeout(() => { hoverBox.style.background = ''; hoverBox.style.color = ''; }, 800);
+    });
+    hoverBox.addEventListener('dblclick',   () => {
+        log('mouse-log', 'dblclick fired → zooming!');
+        hoverBox.style.transform = 'scale(1.3)';
+        setTimeout(() => hoverBox.style.transform = '', 400);
+    });
+    hoverBox.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        log('mouse-log', 'contextmenu (right-click) fired');
+    });
+    hoverBox.addEventListener('mousemove', e => {
+        hoverBox.textContent = `X:${e.offsetX} Y:${e.offsetY}`;
+    });
+    hoverBox.addEventListener('mouseout', () => {
+        hoverBox.textContent = 'Hover / Click Me!';
+    });
+
+    // ─── 2. Keyboard Events ───────────────────────────────────────
+    const keyInput = document.getElementById('key-input');
+
+    keyInput.addEventListener('keydown', e => {
+        log('key-log', `keydown → key: "${e.key}" | code: ${e.code}`);
+    });
+
+    keyInput.addEventListener('keyup', e => {
+        log('key-log', `keyup → key: "${e.key}"`);
+        document.getElementById('key-output').textContent = keyInput.value;
+    });
+
+    keyInput.addEventListener('keypress', e => {
+        log('key-log', `keypress → char: "${e.key}" | charCode: ${e.charCode}`);
+    });
+
+    // ─── 3. Hover Events ──────────────────────────────────────────
+    document.getElementById('hover-btn1').addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.2)';
+        log('hover-log', 'mouseenter on btn1');
+    });
+    document.getElementById('hover-btn1').addEventListener('mouseleave', function() {
+        this.style.transform = '';
+        log('hover-log', 'mouseleave on btn1');
+    });
+
+    document.getElementById('hover-btn2').addEventListener('mouseover', function() {
+        this.style.background = '#e2b96f';
+        this.style.color = '#1a1a2e';
+        log('hover-log', 'mouseover on btn2 → color changed');
+    });
+    document.getElementById('hover-btn2').addEventListener('mouseout', function() {
+        this.style.background = '';
+        this.style.color = '';
+        log('hover-log', 'mouseout on btn2');
+    });
+
+    // ─── 4. Click / DOM Events ────────────────────────────────────
+    let likeCount = 0;
+
+    function incrementCounter() {
+        likeCount++;
+        document.getElementById('like-count').textContent = likeCount;
+    }
+
+    let isDark = false;
+    function toggleDark() {
+        isDark = !isDark;
+        document.body.style.background = isDark ? '#1a1a2e' : '';
+        document.body.style.color      = isDark ? '#e2b96f' : '';
+    }
+
+    let itemNum = 3;
+    function addItem() {
+        const li = document.createElement('li');
+        li.textContent = 'Dynamic Item ' + itemNum++;
+        document.getElementById('dynamic-list').appendChild(li);
+    }
+
+    function removeItem() {
+        const list = document.getElementById('dynamic-list');
+        if (list.children.length > 0) {
+            list.removeChild(list.lastElementChild);
+        }
+    }
+
+    // ─── 5. Color / Range Events ──────────────────────────────────
+    function updateColor(val) {
+        document.getElementById('color-preview').style.background = val;
+        document.getElementById('color-preview').textContent = val.toUpperCase();
+    }
+
+    function updateRange(val) {
+        document.getElementById('range-val').textContent = val;
+        const opacity = val / 100;
+        document.getElementById('color-preview').style.opacity = opacity;
+    }
+
+    // ─── 6. Gallery Click Events ──────────────────────────────────
+    function changeImage(src, thumbEl) {
+        document.getElementById('gallery-main').src = src;
+        document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+        thumbEl.classList.add('active');
+    }
+
+    // ─── 7. Cart Events ───────────────────────────────────────────
+    let cartTotal = 0;
+    let cartItems = 0;
+
+    function addToCart(id, name, price) {
+        const qty = parseInt(document.getElementById('qty-' + id).value) || 1;
+        cartItems += qty;
+        cartTotal += price * qty;
+        document.getElementById('cart-count').textContent = cartItems;
+        document.getElementById('cart-total').textContent = '₹' + cartTotal.toLocaleString('en-IN');
+        log('cart-log', `Added ${qty}× ${name} @ ₹${price} = ₹${price * qty}`);
+    }
+
+    function updateCart() {
+        log('cart-log', 'Quantity changed → update event fired');
+    }
+
+    // ─── 8. Form Events ───────────────────────────────────────────
+    function logFormEvent(msg) {
+        log('form-log', msg);
+    }
+
+    function validateEmailDemo(val) {
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        log('form-log', `blur on email → ${val ? (valid ? '✓ Valid email' : '✗ Invalid email') : 'empty'}`);
+    }
+
+    function formSubmitDemo(e) {
+        e.preventDefault();
+        const name  = document.getElementById('ev-name').value;
+        const email = document.getElementById('ev-email').value;
+        log('form-log', `Form submitted → name: "${name}", email: "${email}"`);
+        alert(`Form submitted!\nName: ${name}\nEmail: ${email}`);
+    }
+
+    // ─── 9. Drag & Drop ───────────────────────────────────────────
+    let draggedItem = null;
+
+    document.querySelectorAll('.draggable-item').forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+            draggedItem = this;
+            this.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+            log('drag-log', `dragstart → "${this.textContent.trim()}"`);
+        });
+
+        item.addEventListener('dragend', function() {
+            this.style.opacity = '';
+            log('drag-log', `dragend → item dropped`);
+        });
+    });
+
+    document.querySelectorAll('.drag-zone').forEach(zone => {
+        zone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+            e.dataTransfer.dropEffect = 'move';
+        });
+
+        zone.addEventListener('dragleave', function() {
+            this.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (draggedItem && draggedItem.parentNode !== this) {
+                // Remove placeholder text
+                const placeholder = this.querySelector('p');
+                if (placeholder) placeholder.remove();
+                this.appendChild(draggedItem);
+                log('drag-log', `drop → "${draggedItem.textContent.trim()}" moved to "${this.id}"`);
+            }
+        });
+    });
+
+    // ─── 10. Window Events ────────────────────────────────────────
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+        const scrollTop    = window.pageYOffset;
+        const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        document.getElementById('scroll-bar').style.width = scrollPercent + '%';
+    });
+
+    window.addEventListener('resize', () => {
+        log('window-log', `resize → ${window.innerWidth}×${window.innerHeight}`);
+    });
+
+    window.addEventListener('load', () => {
+        log('window-log', 'window load event fired → page fully loaded');
+    });
+
+    function showWindowInfo() {
+        const info = `Window: ${window.innerWidth}×${window.innerHeight}\nScreen: ${screen.width}×${screen.height}\nURL: ${location.href}\nScroll: ${window.pageYOffset}px`;
+        log('window-log', info.replace(/\n/g, ' | '));
+        alert(info);
+    }
+
+    // ─── beforeunload warning ─────────────────────────────────────
+    window.addEventListener('beforeunload', (e) => {
+        // Uncomment to enable:
+        // e.preventDefault();
+        // e.returnValue = '';
+    });
+    </script>
+</body>
+</html>

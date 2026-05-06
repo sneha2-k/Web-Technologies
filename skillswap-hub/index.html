@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap Hub — Trade Skills, Grow Together</title>
+  <meta name="description" content="A student-focused platform to share skills, find swap partners, and learn collaboratively.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      SkillSwap<span style="color:var(--primary)">Hub</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="skills.php">Browse Skills</a></li>
+      <li><a href="contact.php">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="login.php"    class="btn btn-outline btn-sm">Log In</a>
+      <a href="register.php" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Welcome cookie banner -->
+<div id="welcomeBanner" class="alert alert-info" style="display:none;border-radius:0;margin:0;"></div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Left: Copy -->
+      <div class="hero-text">
+        <div class="hero-label">✨ Student Skill Exchange Platform</div>
+
+        <h1 class="hero-title">
+          Share Skills.<br>
+          Learn More.<br>
+          <span class="highlight">Grow Together.</span>
+        </h1>
+
+        <p class="hero-desc">
+          SkillSwap Hub connects students who want to exchange knowledge.
+          Offer what you know, learn what you don't — no money, just skills.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="register.php" class="btn btn-primary btn-lg">🚀 Get Started Free</a>
+          <a href="skills.php"    class="btn btn-outline btn-lg">Browse Skills</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-target="120" data-suffix="+">0+</div>
+            <div class="stat-label">Active Students</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="340" data-suffix="+">0+</div>
+            <div class="stat-label">Skills Listed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="89" data-suffix="%">0%</div>
+            <div class="stat-label">Success Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero-visual">
+        <div class="skill-cards-stack">
+
+          <!-- Floating card 1 -->
+          <div class="floating-card">
+            <div class="fc-user">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#0d9488,#0f766e);">A</div>
+              <div>
+                <div class="fc-name">Arjun S.</div>
+                <div class="fc-role">CSE Student</div>
+              </div>
+            </div>
+            <div class="fc-skill">Offers: <span>React.js</span></div>
+            <div class="fc-skill">Wants: <span>Guitar Basics</span></div>
+          </div>
+
+          <!-- Central card -->
+          <div class="hero-main-card">
+            <div class="hmc-icon">⚡</div>
+            <div class="hmc-title">SkillSwap Match</div>
+            <div class="hmc-sub">Connecting learners daily</div>
+            <div class="hmc-bar">
+              <div class="hmc-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- Floating card 2 -->
+          <div class="floating-card" style="right:0;">
+            <div class="fc-user">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">P</div>
+              <div>
+                <div class="fc-name">Priya M.</div>
+                <div class="fc-role">Design Student</div>
+              </div>
+            </div>
+            <div class="fc-skill">Offers: <span>UI/UX Design</span></div>
+            <div class="fc-skill">Wants: <span>Python</span></div>
+          </div>
+
+          <!-- Floating card 3 -->
+          <div class="floating-card">
+            <div class="fc-user">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#f59e0b,#b45309);">R</div>
+              <div>
+                <div class="fc-name">Rahul K.</div>
+                <div class="fc-role">MBA Student</div>
+              </div>
+            </div>
+            <div class="fc-skill">Offers: <span>Excel &amp; Analytics</span></div>
+            <div class="fc-skill">Wants: <span>Web Development</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+<section class="section" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="text-center">
+      <div class="hero-label" style="margin:0 auto 12px;">How It Works</div>
+      <h2 class="section-title">Three Simple Steps</h2>
+      <p class="section-subtitle">From sign-up to skill swap in minutes. No complicated setup needed.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon icon-teal">📝</div>
+        <h3 class="step-title">Create Your Profile</h3>
+        <p class="step-desc">Register with your student email, set up your profile, and tell us what skills you bring to the table.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon icon-amber">🎯</div>
+        <h3 class="step-title">Post Your Skills</h3>
+        <p class="step-desc">List the skills you can teach and the skills you want to learn. Be as specific as you like!</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon icon-blue">🤝</div>
+        <h3 class="step-title">Connect &amp; Swap</h3>
+        <p class="step-desc">Browse the community, find your ideal swap partner, and start your learning journey together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FEATURED SKILLS (static sample) ══════════════════ -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="hero-label" style="margin-bottom:8px;">Community</div>
+        <h2 class="section-title" style="margin-bottom:0;">Featured Skills</h2>
+      </div>
+      <a href="skills.php" class="btn btn-outline">View All Skills →</a>
+    </div>
+
+    <div class="grid-3">
+      <!-- Sample skill card 1 -->
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-user">
+            <div class="skill-avatar av-teal">S</div>
+            <div>
+              <div class="skill-user-name">Sneha R.</div>
+              <div class="skill-user-meta">2nd Year, ECE</div>
+            </div>
+          </div>
+          <span class="badge badge-blue">Technology</span>
+        </div>
+        <div>
+          <div class="skill-section-label">Offering</div>
+          <div class="skill-value">✅ C++ &amp; Data Structures</div>
+        </div>
+        <div>
+          <div class="skill-section-label">Looking For</div>
+          <div class="skill-value">🔍 Spoken English</div>
+        </div>
+        <p class="skill-desc">I can help with DSA, competitive programming, and C++ basics. 2 years of experience. Looking to improve my communication skills.</p>
+        <a href="register.php" class="btn btn-outline btn-sm w-full">Join to Connect</a>
+      </div>
+
+      <!-- Sample skill card 2 -->
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-user">
+            <div class="skill-avatar av-purple">M</div>
+            <div>
+              <div class="skill-user-name">Mohammed A.</div>
+              <div class="skill-user-meta">3rd Year, Design</div>
+            </div>
+          </div>
+          <span class="badge badge-purple">Design</span>
+        </div>
+        <div>
+          <div class="skill-section-label">Offering</div>
+          <div class="skill-value">✅ Figma &amp; UI Design</div>
+        </div>
+        <div>
+          <div class="skill-section-label">Looking For</div>
+          <div class="skill-value">🔍 Machine Learning</div>
+        </div>
+        <p class="skill-desc">Experienced in Figma, Sketch, design systems and prototyping. Would love to learn ML fundamentals in exchange.</p>
+        <a href="register.php" class="btn btn-outline btn-sm w-full">Join to Connect</a>
+      </div>
+
+      <!-- Sample skill card 3 -->
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-user">
+            <div class="skill-avatar av-pink">L</div>
+            <div>
+              <div class="skill-user-name">Lakshmi P.</div>
+              <div class="skill-user-meta">1st Year, MBA</div>
+            </div>
+          </div>
+          <span class="badge badge-teal">Languages</span>
+        </div>
+        <div>
+          <div class="skill-section-label">Offering</div>
+          <div class="skill-value">✅ French Language (B2)</div>
+        </div>
+        <div>
+          <div class="skill-section-label">Looking For</div>
+          <div class="skill-value">🔍 Stock Market Basics</div>
+        </div>
+        <p class="skill-desc">Conversational French for beginners and intermediates. Available on weekends. Interested in learning finance and investing basics.</p>
+        <a href="register.php" class="btn btn-outline btn-sm w-full">Join to Connect</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ WHY SKILLSWAP ══════════════════ -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="about-hero-grid" style="gap:48px;">
+      <div>
+        <div class="hero-label" style="margin-bottom:12px;">Why Choose Us</div>
+        <h2 class="section-title">Learning is better<br>when it's shared</h2>
+        <p style="color:var(--mid);font-size:1rem;line-height:1.7;margin-bottom:32px;">
+          SkillSwap Hub removes the barriers of traditional learning. No fees, no gatekeeping —
+          just students helping students grow through the power of mutual exchange.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="value-card">
+            <div class="vc-icon icon-teal">🆓</div>
+            <div>
+              <div class="vc-title">Completely Free</div>
+              <div class="vc-desc">No payment, no subscription. Skills are the only currency here.</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="vc-icon icon-amber">🎓</div>
+            <div>
+              <div class="vc-title">Student-Focused</div>
+              <div class="vc-desc">Built for university and college students across every discipline.</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="vc-icon icon-blue">🔒</div>
+            <div>
+              <div class="vc-title">Safe &amp; Secure</div>
+              <div class="vc-desc">Password-protected accounts, session management, and input validation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="av-icon">🤝</div>
+        <h3>Join the Community</h3>
+        <p>Be part of a growing network of students who believe in collaborative learning.</p>
+        <a href="register.php" class="btn btn-primary mt-3" style="position:relative;z-index:1;">
+          Start Swapping →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section style="background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);padding:80px 0;">
+  <div class="container text-center">
+    <h2 style="color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px;font-family:var(--font-head);">
+      Ready to swap your first skill?
+    </h2>
+    <p style="color:#94a3b8;font-size:1.05rem;margin-bottom:36px;">
+      Join SkillSwap Hub today and connect with students who have exactly what you need.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="register.php" class="btn btn-primary btn-lg">🚀 Sign Up Free</a>
+      <a href="skills.php"    class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3);">
+        Browse Skills
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex;">
+          <div class="logo-icon">⚡</div>
+          SkillSwap<span style="color:var(--primary-light)">Hub</span>
+        </a>
+        <p class="footer-desc">A student-focused platform for skill sharing and collaborative learning. Trade knowledge, grow together.</p>

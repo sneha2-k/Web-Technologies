@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneha Kannanugo - Personal Website</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        .hero-tagline {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e2b96f;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: #e94560;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-intro {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #0f3460;
+            margin-top: 10px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            color: #e94560;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <!-- Inline CSS -->
+        <p class="hero-tagline">👋 Hello, World!</p>
+
+        <h1 style="font-size: 52px; color: #e2b96f; text-shadow: 3px 3px 6px rgba(0,0,0,0.4);">
+            Sneha Kannanugo
+        </h1>
+
+        <h2 style="font-size: 26px; color: #c0d6df; font-weight: 300; letter-spacing: 2px;">
+            CSE Student (General B) &amp; UI/UX Designer
+        </h2>
+
+        <p style="margin-top: 15px; color: #eee;">
+            Jain University • Bangalore • Passionate about design & development
+        </p>
+    </header>
+
+    <!-- Skills Section -->
+    <section>
+        <h2>My Skills <span class="badge">Growing</span></h2>
+        <p class="section-intro">Here are some technologies and tools I work with:</p>
+
+        <div class="skills-grid">
+            <div class="skill-item">HTML</div>
+            <div class="skill-item">CSS</div>
+            <div class="skill-item">JavaScript</div>
+            <div class="skill-item">Python</div>
+            <div class="skill-item">Figma</div>
+            <div class="skill-item">Canva</div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section>
+        <h2>My Progress</h2>
+        <div class="stats-row">
+            <div class="stat-item">
+                <h3>2+</h3>
+                <p>Years Learning</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Projects</p>
+            </div>
+            <div class="stat-item">
+                <h3>5+</h3>
+                <p>Design Works</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <h2>Feedback</h2>
+
+        <blockquote>
+            <p>"Creative and visually strong designs!"</p>
+            <p class="testimonial-author">– College Team</p>
+        </blockquote>
+
+        <blockquote>
+            <p>"Great improvement and dedication in UI/UX work."</p>
+            <p class="testimonial-author">– Mentor</p>
+        </blockquote>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <hr>
+        <p align="center">&copy; 2026 Sneha Kannanugo. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

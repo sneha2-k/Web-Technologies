@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — SkillSwap Hub</title>
+  <meta name="description" content="Explore everything SkillSwap Hub offers: profiles, skill listings, search, real-time connect, and more.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      SkillSwap<span style="color:var(--primary)">Hub</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="features.html" class="active">Features</a></li>
+      <li><a href="skills.php">Browse Skills</a></li>
+      <li><a href="contact.php">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.php"    class="btn btn-outline btn-sm">Log In</a>
+      <a href="register.php" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════ FEATURES HERO ══════════════════ -->
+<section class="features-hero">
+  <div class="container">
+    <div class="hero-label" style="margin:0 auto 14px;display:table;">✨ Platform Features</div>
+    <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px;">
+      Everything you need to swap skills
+    </h1>
+    <p style="color:var(--mid);font-size:1.05rem;max-width:540px;margin:0 auto;">
+      SkillSwap Hub packs a full suite of features into a clean, student-friendly experience.
+      Here's what you get.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════ MAIN FEATURES ══════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+
+      <!-- Feature 1 -->
+      <div class="step-card">
+        <div class="step-icon icon-teal">👤</div>
+        <h3 class="step-title">Student Profiles</h3>
+        <p class="step-desc">
+          Create a personalised profile with your name, bio, and skills. Your profile becomes
+          your public identity on the platform — make it shine!
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="step-card">
+        <div class="step-icon icon-amber">📋</div>
+        <h3 class="step-title">Skill Listings</h3>
+        <p class="step-desc">
+          Post unlimited skills you can teach alongside skills you want to learn.
+          Each listing includes a category, description, and direct contact option.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="step-card">
+        <div class="step-icon icon-blue">🔍</div>
+        <h3 class="step-title">Live Search &amp; Filter</h3>
+        <p class="step-desc">
+          Instantly search all posted skills by keyword. Filter by category (Technology, Design,
+          Languages, Music, Business) to find exactly what you need.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="step-card">
+        <div class="step-icon icon-purple">🔐</div>
+        <h3 class="step-title">Secure Authentication</h3>
+        <p class="step-desc">
+          Industry-standard bcrypt password hashing, session management, CSRF token protection,
+          and input sanitisation keep your account safe.
+        </p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="step-card">
+        <div class="step-icon icon-teal">📊</div>
+        <h3 class="step-title">Personal Dashboard</h3>
+        <p class="step-desc">
+          Your hub for everything. View your posted skills, community stats, and manage
+          your listings — all in one clean, organised dashboard.
+        </p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="step-card">
+        <div class="step-icon icon-amber">✉️</div>
+        <h3 class="step-title">Direct Connect</h3>
+        <p class="step-desc">
+          Found someone whose skills match yours? Hit the Connect button to send them an email
+          and kick off your skill swap conversation directly.
+        </p>
+      </div>
+
+      <!-- Feature 7 -->
+      <div class="step-card">
+        <div class="step-icon icon-blue">📱</div>
+        <h3 class="step-title">Fully Responsive</h3>
+        <p class="step-desc">
+          SkillSwap Hub looks and works great on every device — desktop, tablet, or mobile.
+          CSS Flexbox and responsive breakpoints ensure a seamless experience.
+        </p>
+      </div>
+
+      <!-- Feature 8 -->
+      <div class="step-card">
+        <div class="step-icon icon-purple">🍪</div>
+        <h3 class="step-title">Cookie &amp; Session Mgmt</h3>
+        <p class="step-desc">
+          A personalised welcome banner greets returning users via a browser cookie.
+          Sessions keep you logged in securely, with a Remember Me option.
+        </p>
+      </div>
+
+      <!-- Feature 9 -->
+      <div class="step-card">
+        <div class="step-icon icon-teal">📩</div>
+        <h3 class="step-title">Contact Form</h3>
+        <p class="step-desc">
+          A validated contact form (client-side + server-side) lets anyone reach out
+          to the platform team. Messages are stored in the database for review.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS (detailed) ══════════════════ -->
+<section class="section" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Detailed How It Works</h2>
+      <p class="section-subtitle">A step-by-step walkthrough of your SkillSwap journey.</p>
+    </div>
+
+    <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:0;">
+      <!-- Step -->
+      <div style="display:flex;gap:24px;position:relative;padding-bottom:32px;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1rem;">1</div>
+          <div style="width:2px;flex:1;background:var(--border);margin-top:8px;"></div>
+        </div>
+        <div style="padding-top:8px;padding-bottom:8px;">
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Register Your Account</h3>
+          <p style="color:var(--mid);font-size:.92rem;line-height:1.7;">
+            Click "Join Free" and fill in your name, email, and password. Your password is hashed
+            with bcrypt before storage — never stored in plain text. Account creation is instant.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:24px;position:relative;padding-bottom:32px;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1rem;">2</div>
+          <div style="width:2px;flex:1;background:var(--border);margin-top:8px;"></div>
+        </div>
+        <div style="padding-top:8px;padding-bottom:8px;">
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Set Up Your Profile</h3>
+          <p style="color:var(--mid);font-size:.92rem;line-height:1.7;">
+            After logging in, you land on your personal Dashboard. Here you can see your stats and
+            manage everything about your skill listings.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:24px;position:relative;padding-bottom:32px;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1rem;">3</div>
+          <div style="width:2px;flex:1;background:var(--border);margin-top:8px;"></div>
+        </div>
+        <div style="padding-top:8px;padding-bottom:8px;">
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Post Your Skill Swap</h3>
+          <p style="color:var(--mid);font-size:.92rem;line-height:1.7;">
+            Use the "Post a New Skill" form to specify what you <em>offer</em> and what you <em>want</em>.
+            Choose a category, write a description, and submit. It's immediately visible to the community.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:24px;position:relative;padding-bottom:32px;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1rem;">4</div>
+          <div style="width:2px;flex:1;background:var(--border);margin-top:8px;"></div>
+        </div>
+        <div style="padding-top:8px;padding-bottom:8px;">
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Browse &amp; Find Matches</h3>
+          <p style="color:var(--mid);font-size:.92rem;line-height:1.7;">
+            Head to "Browse Skills" to see what the community is offering. Use the real-time search
+            and category filter to find students with exactly the skill you want.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:24px;">
+        <div style="flex-shrink:0;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1rem;">5</div>
+        </div>
+        <div style="padding-top:8px;">
+          <h3 style="font-size:1.1rem;margin-bottom:8px;">Connect &amp; Start Learning</h3>
+          <p style="color:var(--mid);font-size:.92rem;line-height:1.7;">
+            Click "Connect" on any skill card to send a direct email to that student.
+            Introduce yourself, propose a swap schedule, and start your learning journey!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TECH STACK ══════════════════ -->
+<section class="section">
+  <div class="container text-center">
+    <h2 class="section-title">Technology Stack</h2>
+    <p class="section-subtitle">Built with core web technologies as required by the capstone project.</p>
+
+    <div class="tech-stack-grid">
+      <div class="tech-card">
+        <div class="tc-icon">🌐</div>
+        <div class="tc-name">HTML5</div>
+        <div class="tc-label">Semantic markup, accessibility labels, structured content</div>
+      </div>
+      <div class="tech-card">
+        <div class="tc-icon">🎨</div>
+        <div class="tc-name">CSS3</div>
+        <div class="tc-label">Flexbox, Box Model, positioning, media queries</div>
+      </div>
+      <div class="tech-card">
+        <div class="tc-icon">⚡</div>
+        <div class="tc-name">JavaScript</div>
+        <div class="tc-label">DOM manipulation, form validation, cookies, events</div>
+      </div>
+      <div class="tech-card">
+        <div class="tc-icon">🐘</div>
+        <div class="tc-name">PHP 8</div>
+        <div class="tc-label">Sessions, cookies, file handling, form processing</div>
+      </div>
+      <div class="tech-card">
+        <div class="tc-icon">🗄️</div>
+        <div class="tc-name">MySQL</div>
+        <div class="tc-label">Prepared statements, CRUD, relational data</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex;">
+          <div class="logo-icon">⚡</div>
+          SkillSwap<span style="color:var(--primary-light)">Hub</span>
+        </a>
+        <p class="footer-desc">Trade knowledge, grow together.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Pages</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="skills.php">Browse Skills</a></li>
+          <li><a href="contact.php">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Account</div>
+        <ul class="footer-links">
+          <li><a href="register.php">Sign Up</a></li>
+          <li><a href="login.php">Log In</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Built With</div>
+        <ul class="footer-links">
+          <li><a href="#">HTML5 &amp; CSS3</a></li>
+          <li><a href="#">JavaScript</a></li>
+          <li><a href="#">PHP 8 + MySQL</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SkillSwap Hub — Web Technologies Capstone Project</span>
+      <span style="color:#475569;">Designed with ❤️ for learning</span>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
